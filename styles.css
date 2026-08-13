@@ -329,6 +329,7 @@ footer {
 }
 
 @media (max-width: 680px) {
+  html, body, main { max-width: 100%; overflow-x: clip; }
   body { font-size: 17px; }
   .header-inner { width: min(100% - 24px, var(--max)); min-height: 68px; gap: 12px; }
   .brand-lockup img { width: 45px; height: 34px; }
@@ -363,8 +364,19 @@ footer {
   .spec-grid, .printer-grid { grid-template-columns: 1fr; }
   .quote-checklist { grid-template-columns: 1fr; gap: 30px; }
   .sales-title { min-height: 0; padding: 48px 0 38px; }
-  .sales-title h1 { font-size: 50px; }
+  .sales-title > div:first-child { min-width: 0; }
+  .sales-title h1 { max-width: 100%; font-size: 46px; overflow-wrap: normal; word-break: normal; }
+  .sales-lede { max-width: 100%; font-size: 20px; overflow-wrap: normal; word-break: normal; }
   .change-total strong { font-size: 50px; }
+  .sales-math .price-table-wrap { max-width: 100%; }
+  .sales-math .price-table, .sales-math .price-table tbody { display: block; width: 100%; }
+  .sales-math .price-table thead { display: none; }
+  .sales-math .price-table tr { display: block; width: 100%; }
+  .sales-math .price-table td { display: block; min-width: 0; width: auto; }
+  .sales-math .price-table td:first-child { padding-bottom: 4px; }
+  .sales-math .price-table td:last-child { width: 100%; padding-top: 0; text-align: left; white-space: normal; }
+  .sales-math .price-table .total td:last-child { text-align: right; }
+  .sales-math .price-table .total td { font-size: 20px; }
   .scope-counts { grid-template-columns: 1fr; }
   .scope-counts div, .scope-counts div:nth-child(2) { border-right: 0; border-bottom: 1px solid #c8c8c2; }
   .scope-counts div:last-child { border-bottom: 0; }
