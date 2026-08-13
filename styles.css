@@ -271,6 +271,46 @@ footer {
 .quote-checklist ol { margin: 0; padding-left: 26px; display: grid; gap: 12px; font-size: 20px; }
 .pricing-page footer { color: #5b5b55; border-color: #c8c8c2; }
 
+/* Client change order */
+.sales-title, .sales-math, .scope-section, .approval-band {
+  width: min(var(--max), calc(100% - 40px));
+  margin: 0 auto;
+}
+.sales-title { min-height: 440px; padding: 76px 0 52px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr); gap: 70px; align-items: end; border-bottom: 4px solid var(--ink); }
+.sales-title h1 { max-width: 850px; font-size: 92px; }
+.sales-lede { max-width: 860px; margin: 24px 0 0; color: #454541; font-size: 22px; line-height: 1.4; }
+.change-total { background: var(--ink); color: #fff; border-top: 7px solid var(--yellow); padding: 30px; display: flex; flex-direction: column; align-items: flex-start; }
+.change-total span, .change-total b { text-transform: uppercase; }
+.change-total span { color: var(--yellow); font-weight: 700; }
+.change-total strong { font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1.1; font-weight: 400; }
+.change-total small { color: #bfbfb8; font-size: 16px; }
+.change-total b { width: 100%; margin-top: 20px; padding-top: 16px; border-top: 1px solid #55554f; font-size: 20px; }
+.sales-math, .scope-section { padding: 70px 0; }
+.sales-math .price-table-wrap { max-width: 1040px; }
+.sales-accounting-note { max-width: 1040px; margin: 18px 0 0; color: #5b5b55; font-size: 17px; }
+.scope-section { border-top: 1px solid #c8c8c2; }
+.scope-counts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #c8c8c2; background: #fff; }
+.scope-counts div { min-height: 120px; padding: 22px; border-right: 1px solid #c8c8c2; display: flex; align-items: center; gap: 15px; }
+.scope-counts div:last-child { border-right: 0; }
+.scope-counts strong { color: #878100; font-family: Anton, Impact, sans-serif; font-size: 52px; font-weight: 400; }
+.scope-counts span { text-transform: uppercase; font-weight: 700; line-height: 1.1; }
+.scope-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 30px; background: #c8c8c2; border: 1px solid #c8c8c2; }
+.scope-columns section { background: #fff; padding: 32px; }
+.scope-columns h3 { margin: 0; font-family: Anton, Impact, sans-serif; font-size: 31px; font-weight: 400; text-transform: uppercase; }
+.check-list, .boundary-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 15px; }
+.check-list li, .boundary-list li { display: flex; align-items: flex-start; gap: 11px; line-height: 1.3; }
+.check-list svg, .boundary-list svg { width: 19px; height: 19px; margin-top: 2px; flex: 0 0 auto; }
+.check-list svg { color: #747000; }
+.boundary-list svg { color: #9b3131; }
+.responsibility-note { margin: 26px 0 0; padding: 20px; background: #eeeeea; border-left: 4px solid var(--yellow); line-height: 1.35; }
+.responsibility-note strong { display: block; text-transform: uppercase; }
+.approval-band { margin-bottom: 86px; padding: 44px; background: var(--ink); color: #fff; border-left: 8px solid var(--yellow); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 50px; align-items: center; }
+.approval-band h2 { margin: 0; font-family: Anton, Impact, sans-serif; font-size: 44px; font-weight: 400; text-transform: uppercase; }
+.approval-band p:last-child { max-width: 980px; color: #cacac4; line-height: 1.4; }
+.sales-action { min-height: 52px; padding: 12px 20px; background: var(--yellow); color: var(--ink); display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.sales-action:hover { background: #fff; }
+.sales-action svg { width: 20px; height: 20px; }
+
 @media (max-width: 1040px) {
   .header-inner { grid-template-columns: 1fr auto; }
   .primary-nav { display: none; }
@@ -279,6 +319,12 @@ footer {
   .review-grid { grid-template-columns: 1fr; max-width: 820px; }
   .spec-grid, .printer-grid { grid-template-columns: repeat(2, 1fr); }
   .price-layout { grid-template-columns: 1fr; }
+  .sales-title { grid-template-columns: 1fr; gap: 32px; }
+  .scope-counts { grid-template-columns: repeat(2, 1fr); }
+  .scope-counts div:nth-child(2) { border-right: 0; }
+  .scope-counts div:nth-child(-n+2) { border-bottom: 1px solid #c8c8c2; }
+  .scope-columns { grid-template-columns: 1fr; }
+  .approval-band { grid-template-columns: 1fr; }
   h1, .pricing-title h1 { font-size: 72px; }
 }
 
@@ -289,7 +335,7 @@ footer {
   .brand-lockup strong { font-size: 18px; }
   .brand-lockup small { font-size: 11px; }
   .review-count { min-width: 80px; padding: 7px 8px; font-size: 14px; }
-  .intro-inner, .package-summary, .review-grid, .review-submit, footer, .pricing-title, .price-layout, .production-section, .printers-section, .quote-checklist { width: calc(100% - 24px); }
+  .intro-inner, .package-summary, .review-grid, .review-submit, footer, .pricing-title, .price-layout, .production-section, .printers-section, .quote-checklist, .sales-title, .sales-math, .scope-section, .approval-band { width: calc(100% - 24px); }
   .intro-inner { min-height: 0; padding: 46px 0 40px; }
   h1 { font-size: 50px; }
   .intro-copy { font-size: 20px; }
@@ -316,14 +362,24 @@ footer {
   .price-table .total td { font-size: 22px; }
   .spec-grid, .printer-grid { grid-template-columns: 1fr; }
   .quote-checklist { grid-template-columns: 1fr; gap: 30px; }
+  .sales-title { min-height: 0; padding: 48px 0 38px; }
+  .sales-title h1 { font-size: 50px; }
+  .change-total strong { font-size: 50px; }
+  .scope-counts { grid-template-columns: 1fr; }
+  .scope-counts div, .scope-counts div:nth-child(2) { border-right: 0; border-bottom: 1px solid #c8c8c2; }
+  .scope-counts div:last-child { border-bottom: 0; }
+  .scope-columns section { padding: 24px; }
+  .approval-band { padding: 28px; margin-bottom: 60px; }
+  .sales-action { white-space: normal; }
 }
 
 @media print {
   .site-header, .primary-nav, .production-lock { display: none !important; }
   body, .pricing-page { background: #fff; color: #000; font-size: 11pt; }
-  .pricing-title, .price-layout, .production-section, .printers-section, .quote-checklist, footer { width: 100%; }
+  .pricing-title, .price-layout, .production-section, .printers-section, .quote-checklist, .sales-title, .sales-math, .scope-section, .approval-band, footer { width: 100%; }
   .pricing-title { min-height: 0; padding-top: 0; }
   .spec-grid, .printer-grid { grid-template-columns: repeat(2, 1fr); }
   .spec-grid article, .printer-grid article, .included-list { break-inside: avoid; }
+  .change-total, .scope-columns section, .scope-counts, .approval-band { break-inside: avoid; }
   a { text-decoration: none; }
 }
