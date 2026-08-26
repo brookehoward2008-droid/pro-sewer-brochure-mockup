@@ -4,14 +4,14 @@
   max-width: none;
   margin: 0;
   padding: 76px max(20px, calc((100vw - var(--max)) / 2));
-  background: #121212;
+  background: #151515;
   color: #fff;
   border-top: 0;
   border-bottom: 6px solid var(--yellow);
 }
 
 .pricing-page #payment .section-heading {
-  max-width: 980px;
+  max-width: 900px;
 }
 
 .pricing-page #payment .section-heading h2 {
@@ -19,74 +19,125 @@
 }
 
 .pricing-page #payment .section-heading p {
-  color: #f0f0ec;
-  line-height: 1.45;
+  color: #fff;
+  line-height: 1.6;
+  font-weight: 500;
+  max-width: 760px;
 }
 
 .pricing-page #payment .section-heading > p:last-child {
-  margin-top: 24px;
-  padding: 22px 24px;
+  margin-top: 26px;
+  padding: 24px 26px;
   background: var(--yellow);
   color: var(--ink);
-  border-left: 7px solid #fff;
-  font-size: 22px;
-  line-height: 1.35;
+  border-left: 8px solid #fff;
+  font-size: 23px;
+  line-height: 1.45;
+  font-weight: 700;
+  max-width: 820px;
 }
 
 .pricing-page #payment .spec-grid {
-  background: #343434;
-  border-color: #343434;
+  background: #4a4a4a;
+  border-color: #4a4a4a;
 }
 
 .pricing-page #payment .spec-grid article {
-  background: #1d1d1d;
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
 }
 
 .pricing-page #payment .spec-grid svg {
-  color: var(--yellow);
+  color: #7a7400;
 }
 
 .pricing-page #payment .spec-grid p,
 .pricing-page #payment .spec-grid small {
-  color: #e4e4df;
+  color: #242424;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .pricing-page #payment .spec-grid a {
-  color: var(--yellow);
+  color: #5e5900;
   font-weight: 700;
 }
 
 .pricing-page #payment .wide-lock {
-  background: #050505;
-  border: 1px solid #454545;
-  border-left: 6px solid var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+  border: 0;
+  border-left: 8px solid #fff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pricing-page #payment .wide-lock strong {
+  color: var(--ink);
+}
+
+.pricing-page #payment .wide-lock svg {
+  color: var(--ink);
 }
 
 @media (max-width: 680px) {
   .pricing-page #payment {
-    padding: 46px 18px 52px;
+    padding: 42px 18px 60px;
   }
 
   .pricing-page #payment .section-heading {
-    margin-bottom: 26px;
+    margin-bottom: 28px;
+  }
+
+  .pricing-page #payment .eyebrow {
+    font-size: 14px;
+    line-height: 1.35;
+    letter-spacing: .02em;
   }
 
   .pricing-page #payment .section-heading h2 {
-    font-size: 38px;
-    line-height: 1.02;
+    font-size: 34px;
+    line-height: 1.04;
     overflow-wrap: normal;
     word-break: normal;
+    max-width: 12ch;
+  }
+
+  .pricing-page #payment .section-heading p {
+    font-size: 20px;
+    line-height: 1.65;
+    font-weight: 500;
+    max-width: 33ch;
   }
 
   .pricing-page #payment .section-heading > p:last-child {
-    padding: 18px;
-    font-size: 19px;
+    padding: 20px;
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+    max-width: none;
   }
 
   .pricing-page #payment .spec-grid article {
     min-height: 0;
-    padding: 22px;
+    padding: 22px 20px;
+  }
+
+  .pricing-page #payment .spec-grid h3 {
+    font-size: 25px;
+    line-height: 1.1;
+  }
+
+  .pricing-page #payment .spec-grid p {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .pricing-page #payment .wide-lock {
+    padding: 20px;
+    font-size: 18px;
+    line-height: 1.55;
   }
 }
 
