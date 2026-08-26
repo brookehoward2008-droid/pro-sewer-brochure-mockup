@@ -162,28 +162,31 @@
   function addPacketNavigation() {
     addNavigationStyles();
     var nav = document.querySelector(".primary-nav");
-    if (nav) {
+    var isPricingPage = document.body.classList.contains("pricing-page");
+    var isMockupsPage = cards.length > 0;
+
+    if (nav && isPricingPage) {
       nav.innerHTML =
         '<a href="index.html#package"><i data-lucide="images"></i><span>See Mockups</span></a>' +
         '<a href="index.html#review-notes"><i data-lucide="clipboard-check"></i><span>Leave Review</span></a>' +
         '<a href="invoice.html"><i data-lucide="receipt-text"></i><span>View Invoice</span></a>' +
-        '<a class="nav-cta" href="pricing.html#payment"><i data-lucide="arrow-right-circle"></i><span>Payment + Print Plan</span></a>';
+        '<a class="nav-cta" href="#payment"><i data-lucide="arrow-right-circle"></i><span>Payment + Print Plan</span></a>';
+    } else if (nav && isMockupsPage) {
+      nav.innerHTML = '<a href="invoice.html"><i data-lucide="receipt-text"></i><span>View Invoice</span></a>';
     }
-    var actions = document.querySelector("#review-notes .submit-actions");
-    if (actions && !actions.querySelector('[data-packet-link="invoice"]')) {
-      var invoice = document.createElement("a");
-      invoice.href = "invoice.html";
-      invoice.className = "button-link";
-      invoice.setAttribute("data-packet-link", "invoice");
-      invoice.innerHTML = '<i data-lucide="receipt-text"></i>View Invoice';
-      actions.insertBefore(invoice, actions.firstChild);
 
-      var conditions = document.createElement("a");
-      conditions.href = "pricing.html#payment";
-      conditions.className = "button-link";
-      conditions.setAttribute("data-packet-link", "conditions");
-      conditions.innerHTML = '<i data-lucide="arrow-right-circle"></i>Payment + Print Plan';
-      actions.insertBefore(conditions, actions.children[1] || null);
+    var actions = document.querySelector("#review-notes .submit-actions");
+    if (actions && isMockupsPage) {
+      var oldConditions = actions.querySelector('[data-packet-link="conditions"]');
+      if (oldConditions) oldConditions.remove();
+      if (!actions.querySelector('[data-packet-link="invoice"]')) {
+        var invoice = document.createElement("a");
+        invoice.href = "invoice.html";
+        invoice.className = "button-link";
+        invoice.setAttribute("data-packet-link", "invoice");
+        invoice.innerHTML = '<i data-lucide="receipt-text"></i>View Invoice';
+        actions.insertBefore(invoice, actions.firstChild);
+      }
     }
   }
 
