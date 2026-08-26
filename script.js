@@ -164,6 +164,33 @@
     });
   }
 
+  function addDesignFolderLinks() {
+    var folderUrl = "https://drive.google.com/drive/folders/1Pbe-hZIfSs5V3Z1s7meEFcyrN1naS5X4";
+
+    var nav = document.querySelector(".primary-nav");
+    if (nav && !nav.querySelector('[data-design-folder-link]')) {
+      var navLink = document.createElement("a");
+      navLink.href = folderUrl;
+      navLink.target = "_blank";
+      navLink.rel = "noreferrer";
+      navLink.setAttribute("data-design-folder-link", "true");
+      navLink.textContent = "Design Folder";
+      nav.insertBefore(navLink, nav.querySelector('a[href="pricing.html"]'));
+    }
+
+    var submitActions = document.querySelector("#review-notes .submit-actions");
+    if (submitActions && !submitActions.querySelector('[data-design-folder-link]')) {
+      var folderLink = document.createElement("a");
+      folderLink.href = folderUrl;
+      folderLink.target = "_blank";
+      folderLink.rel = "noreferrer";
+      folderLink.className = "button-link";
+      folderLink.setAttribute("data-design-folder-link", "true");
+      folderLink.innerHTML = '<i data-lucide="folder-open"></i>Open marketing design folder';
+      submitActions.insertBefore(folderLink, submitActions.firstChild);
+    }
+  }
+
   function addPricingInvoice() {
     if (!document.body.classList.contains("pricing-page")) return;
     if (document.getElementById("invoice")) return;
@@ -186,7 +213,7 @@
       '</div>' +
       '<table style="width:100%;border-collapse:collapse;margin-bottom:24px">' +
         '<thead><tr><th style="background:#0b0b0b;color:#fff;text-align:left;padding:12px">Description</th><th style="background:#0b0b0b;color:#fff;text-align:right;padding:12px">Amount</th></tr></thead>' +
-        '<tbody><tr><td style="padding:16px 12px;border-bottom:1px solid #d0d0cb">Good-faith partial payment for additional professional design services already completed beyond the complimentary design. Includes research, concept development, copy and messaging exploration, layout development, image sourcing/preparation, revisions, mockups, and review preparation.</td><td style="padding:16px 12px;border-bottom:1px solid #d0d0cb;text-align:right;white-space:nowrap"><strong>$675.00</strong></td></tr>' +
+        '<tbody><tr><td style="padding:16px 12px;border-bottom:1px solid #d0d0cb">Good-faith partial payment toward professional services already completed. One design of Pro Sewer Repair\'s choice remains complimentary and is excluded from this payment request. Completed services include research, concept development, copy and messaging exploration, layout development, image sourcing/preparation, revisions, mockups, and review preparation.</td><td style="padding:16px 12px;border-bottom:1px solid #d0d0cb;text-align:right;white-space:nowrap"><strong>$675.00</strong></td></tr>' +
         '<tr><td style="padding:14px 12px;text-align:right"><strong>Amount Due</strong></td><td style="padding:14px 12px;text-align:right;background:var(--yellow);font-size:24px"><strong>$675.00</strong></td></tr></tbody>' +
       '</table>' +
       '<p style="margin:0 0 18px;color:#55554f">This invoice reflects the partial payment request only and is not the full marketing-package balance. One design of Pro Sewer Repair\'s choice remains complimentary. One final revision round is included after payment; additional client-requested changes are billed at $45/hour in 30-minute increments.</p>' +
@@ -195,6 +222,7 @@
     pricing.parentNode.insertBefore(invoice, pricing);
   }
 
+  addDesignFolderLinks();
   addPricingInvoice();
   renderReviewState();
   if (window.lucide) window.lucide.createIcons();
