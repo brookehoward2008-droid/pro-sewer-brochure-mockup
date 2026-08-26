@@ -164,23 +164,7 @@
     }
   }
 
-  function addPricingInvoice() {
-    if (!document.body.classList.contains("pricing-page") || document.getElementById("invoice") || !document.getElementById("pricing")) return;
-    var pricing = document.getElementById("pricing");
-    var invoice = document.createElement("section");
-    invoice.id = "invoice";
-    invoice.setAttribute("aria-label", "Partial payment invoice");
-    invoice.style.cssText = "width:min(var(--max),calc(100% - 40px));margin:0 auto 76px;background:#fff;border:1px solid #c8c8c2;border-top:7px solid var(--yellow);padding:32px;color:var(--ink);";
-    invoice.innerHTML = '<div style="display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap;border-bottom:2px solid #0b0b0b;padding-bottom:22px;margin-bottom:24px"><div><p class="eyebrow" style="margin-bottom:8px;color:#6f6900">Project Continuation Invoice</p><h2 style="font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:42px;line-height:1;margin:0;font-weight:400">Partial Payment for Completed Services</h2></div><div style="text-align:right;min-width:190px"><strong style="display:block;font-size:30px">$675.00</strong><span>Due before project continuation</span></div></div>' +
-      '<p style="font-size:19px;line-height:1.45">BaBBled LLC is requesting a good-faith partial payment of <strong>$675.00</strong> toward professional services already completed. One design of Pro Sewer Repair\'s choice remains complimentary and is excluded from this payment request.</p>' +
-      '<p style="color:#55554f">One final revision round is included after payment. Additional client-requested changes are billed at $45/hour in 30-minute increments. Corrections to designer errors are made at no additional charge.</p>' +
-      '<p><a href="invoice.html" style="font-weight:700">View original 30-hour professional-services invoice</a></p>' +
-      '<a href="https://venmo.com/u/brooke-howard-78" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#0b0b0b;padding:13px 18px;text-decoration:none;font-weight:700;text-transform:uppercase">Pay $675 via Venmo · @brooke-howard-78</a>';
-    pricing.parentNode.insertBefore(invoice, pricing);
-  }
-
   addPacketNavigation();
-  addPricingInvoice();
   renderReviewState();
   if (window.lucide) window.lucide.createIcons();
 }());
