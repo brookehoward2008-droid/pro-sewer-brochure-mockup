@@ -141,10 +141,33 @@
     if (status) status.textContent = "Review reset.";
   });
 
+  function addNavigationStyles() {
+    if (document.getElementById("marketing-nav-style")) return;
+    var style = document.createElement("style");
+    style.id = "marketing-nav-style";
+    style.textContent =
+      '.primary-nav{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}' +
+      '.primary-nav a{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 13px;border:1px solid #5c5c56;background:#181818;color:#fff!important;text-decoration:none!important;text-transform:uppercase;font-size:13px;font-weight:700;line-height:1.05;letter-spacing:.035em;transition:transform .15s ease,border-color .15s ease,background .15s ease}' +
+      '.primary-nav a svg{width:17px;height:17px;flex:0 0 auto;color:#fdf300}' +
+      '.primary-nav a::after{content:"→";margin-left:2px;color:#fdf300;font-size:15px}' +
+      '.primary-nav a:hover,.primary-nav a:focus-visible{background:#262626;border-color:#fdf300;color:#fff!important;transform:translateY(-1px);outline:none}' +
+      '.primary-nav a.nav-cta{background:#fdf300;color:#0b0b0b!important;border-color:#fdf300;box-shadow:0 0 0 2px rgba(253,243,0,.12)}' +
+      '.primary-nav a.nav-cta svg,.primary-nav a.nav-cta::after{color:#0b0b0b}' +
+      '.primary-nav a.nav-cta:hover,.primary-nav a.nav-cta:focus-visible{background:#fff200;color:#0b0b0b!important}' +
+      '@media(max-width:980px){.header-inner{grid-template-columns:1fr!important;gap:10px!important;padding:12px 0}.primary-nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.primary-nav a{justify-content:flex-start;min-height:48px;padding:10px 12px;font-size:12px}.review-count{justify-self:start}}' +
+      '@media(max-width:520px){.primary-nav{grid-template-columns:1fr}.primary-nav a{font-size:13px;min-height:50px}.site-header{position:relative!important}}';
+    document.head.appendChild(style);
+  }
+
   function addPacketNavigation() {
+    addNavigationStyles();
     var nav = document.querySelector(".primary-nav");
     if (nav) {
-      nav.innerHTML = '<a href="index.html#package">Mockups / Review</a><a href="index.html#review-notes">Review Notes</a><a href="invoice.html">Invoice</a><a href="pricing.html#payment">Conditions / Payment / Printers</a>';
+      nav.innerHTML =
+        '<a href="index.html#package"><i data-lucide="images"></i><span>See Mockups</span></a>' +
+        '<a href="index.html#review-notes"><i data-lucide="clipboard-check"></i><span>Leave Review</span></a>' +
+        '<a href="invoice.html"><i data-lucide="receipt-text"></i><span>View Invoice</span></a>' +
+        '<a class="nav-cta" href="pricing.html#payment"><i data-lucide="arrow-right-circle"></i><span>Payment + Print Plan</span></a>';
     }
     var actions = document.querySelector("#review-notes .submit-actions");
     if (actions && !actions.querySelector('[data-packet-link="invoice"]')) {
@@ -152,14 +175,14 @@
       invoice.href = "invoice.html";
       invoice.className = "button-link";
       invoice.setAttribute("data-packet-link", "invoice");
-      invoice.innerHTML = '<i data-lucide="receipt-text"></i>Invoice';
+      invoice.innerHTML = '<i data-lucide="receipt-text"></i>View Invoice';
       actions.insertBefore(invoice, actions.firstChild);
 
       var conditions = document.createElement("a");
       conditions.href = "pricing.html#payment";
       conditions.className = "button-link";
       conditions.setAttribute("data-packet-link", "conditions");
-      conditions.innerHTML = '<i data-lucide="file-check-2"></i>Conditions / Payment / Printers';
+      conditions.innerHTML = '<i data-lucide="arrow-right-circle"></i>Payment + Print Plan';
       actions.insertBefore(conditions, actions.children[1] || null);
     }
   }
