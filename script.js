@@ -127,7 +127,7 @@
     var status = document.getElementById("copyStatus");
     function done(message) { if (status) status.textContent = message; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(summary).then(function () { done("Review summary copied."); }, function () { fallbackCopy(summary, done); });
+      navigator.clipboard.writeText(summary).then(function () { done("Review summary copied."), function () { fallbackCopy(summary, done); });
     } else fallbackCopy(summary, done);
   });
 
@@ -144,7 +144,7 @@
   function addPacketNavigation() {
     var nav = document.querySelector(".primary-nav");
     if (nav) {
-      nav.innerHTML = '<a href="index.html#package">Mockups</a><a href="index.html#review-notes">Review</a><a href="invoice.html">Invoice</a><a href="pricing.html#payment">Conditions / Payment / Printers</a>';
+      nav.innerHTML = '<a href="index.html#package">Mockups / Review</a><a href="index.html#review-notes">Review Notes</a><a href="invoice.html">Invoice</a><a href="pricing.html#payment">Conditions / Payment / Printers</a>';
     }
     var actions = document.querySelector("#review-notes .submit-actions");
     if (actions && !actions.querySelector('[data-packet-link="invoice"]')) {
