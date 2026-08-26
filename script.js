@@ -154,9 +154,27 @@
       '.primary-nav a.nav-cta{background:#fdf300;color:#0b0b0b!important;border-color:#fdf300;box-shadow:0 0 0 2px rgba(253,243,0,.12)}' +
       '.primary-nav a.nav-cta svg,.primary-nav a.nav-cta::after{color:#0b0b0b}' +
       '.primary-nav a.nav-cta:hover,.primary-nav a.nav-cta:focus-visible{background:#fff200;color:#0b0b0b!important}' +
+      '.review-stage-label{display:inline-block;margin:0 0 12px;padding:7px 10px;background:#fdf300;color:#0b0b0b;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}' +
       '@media(max-width:980px){.header-inner{grid-template-columns:1fr!important;gap:10px!important;padding:12px 0}.primary-nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.primary-nav a{justify-content:flex-start;min-height:48px;padding:10px 12px;font-size:12px}.review-count{justify-self:start}}' +
       '@media(max-width:520px){.primary-nav{grid-template-columns:1fr}.primary-nav a{font-size:13px;min-height:50px}.site-header{position:relative!important}}';
     document.head.appendChild(style);
+  }
+
+  function clarifyMockupPage() {
+    if (!cards.length) return;
+    var intro = document.querySelector('.review-intro .intro-inner > div:first-child');
+    if (intro && !intro.querySelector('.review-stage-label')) {
+      var label = document.createElement('p');
+      label.className = 'review-stage-label';
+      label.textContent = 'Step 1 · Review Designs';
+      intro.insertBefore(label, intro.firstChild);
+    }
+    var introCopy = document.querySelector('.review-intro .intro-copy');
+    if (introCopy) {
+      introCopy.innerHTML = 'Review all <strong>8 designs</strong>. For each piece, choose <strong>Approved</strong> or <strong>Needs Changes</strong>, then add notes if needed. Use the front/back or inside/outside controls to inspect each version.';
+    }
+    var lock = document.querySelector('.review-intro .production-lock span');
+    if (lock) lock.innerHTML = '<strong>Review stage</strong> Complete your design choices below. Final production files are prepared after design and image approval.';
   }
 
   function addPacketNavigation() {
@@ -164,15 +182,19 @@
     var nav = document.querySelector(".primary-nav");
     var isPricingPage = document.body.classList.contains("pricing-page");
     var isMockupsPage = cards.length > 0;
+    var isInvoicePage = /invoice\.html$/i.test(window.location.pathname);
 
     if (nav && isPricingPage) {
       nav.innerHTML =
-        '<a href="index.html#package"><i data-lucide="images"></i><span>See Mockups</span></a>' +
-        '<a href="index.html#review-notes"><i data-lucide="clipboard-check"></i><span>Leave Review</span></a>' +
+        '<a href="index.html#package"><i data-lucide="images"></i><span>Return to Mockups</span></a>' +
         '<a href="invoice.html"><i data-lucide="receipt-text"></i><span>View Invoice</span></a>' +
-        '<a class="nav-cta" href="#payment"><i data-lucide="arrow-right-circle"></i><span>Payment + Print Plan</span></a>';
+        '<a class="nav-cta" href="#payment"><i data-lucide="arrow-right-circle"></i><span>Project Terms + Payment</span></a>';
     } else if (nav && isMockupsPage) {
       nav.innerHTML = '<a href="invoice.html"><i data-lucide="receipt-text"></i><span>View Invoice</span></a>';
+    } else if (nav && isInvoicePage) {
+      nav.innerHTML =
+        '<a href="index.html#package"><i data-lucide="images"></i><span>Return to Mockups</span></a>' +
+        '<a class="nav-cta" href="pricing.html#payment"><i data-lucide="arrow-right-circle"></i><span>View Terms + Payment</span></a>';
     }
 
     var actions = document.querySelector("#review-notes .submit-actions");
@@ -190,6 +212,7 @@
     }
   }
 
+  clarifyMockupPage();
   addPacketNavigation();
   renderReviewState();
   if (window.lucide) window.lucide.createIcons();
