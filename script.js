@@ -165,7 +165,7 @@
   }
 
   function addDesignFolderLinks() {
-    var folderUrl = "https://drive.google.com/drive/folders/1Pbe-hZIfSs5V3Z1s7meEFcyrN1naS5X4";
+    var folderUrl = "https://drive.google.com/drive/folders/10VOWRyPv0vVfUeSUYmwq-xgnMgNxFvTC";
 
     var nav = document.querySelector(".primary-nav");
     if (nav && !nav.querySelector('[data-design-folder-link]')) {
