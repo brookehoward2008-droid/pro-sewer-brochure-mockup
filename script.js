@@ -164,6 +164,38 @@
     });
   }
 
+  function addPricingInvoice() {
+    if (!document.body.classList.contains("pricing-page")) return;
+    if (document.getElementById("invoice")) return;
+    var pricing = document.getElementById("pricing");
+    if (!pricing) return;
+
+    var invoice = document.createElement("section");
+    invoice.id = "invoice";
+    invoice.setAttribute("aria-label", "Partial payment invoice");
+    invoice.style.cssText = "width:min(var(--max),calc(100% - 40px));margin:0 auto 76px;background:#fff;border:1px solid #c8c8c2;border-top:7px solid var(--yellow);padding:32px;color:var(--ink);";
+    invoice.innerHTML =
+      '<div style="display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap;border-bottom:2px solid #0b0b0b;padding-bottom:22px;margin-bottom:24px">' +
+        '<div><p class="eyebrow" style="margin-bottom:8px;color:#6f6900">Invoice</p><h2 style="font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:42px;line-height:1;margin:0;font-weight:400">Partial Payment for Completed Services</h2></div>' +
+        '<div style="text-align:right;min-width:190px"><strong style="display:block;font-size:30px">$675.00</strong><span>Due before project continuation</span></div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-bottom:26px">' +
+        '<div><strong style="display:block;text-transform:uppercase">From</strong>BaBBled LLC<br><a href="mailto:babbledllc@gmail.com">babbledllc@gmail.com</a></div>' +
+        '<div><strong style="display:block;text-transform:uppercase">Bill To</strong>Pro Sewer Repair<br>Seattle, Washington</div>' +
+        '<div><strong style="display:block;text-transform:uppercase">Invoice Date</strong>August 25, 2026<br><strong style="display:block;text-transform:uppercase;margin-top:8px">Terms</strong>Due before additional project work resumes</div>' +
+      '</div>' +
+      '<table style="width:100%;border-collapse:collapse;margin-bottom:24px">' +
+        '<thead><tr><th style="background:#0b0b0b;color:#fff;text-align:left;padding:12px">Description</th><th style="background:#0b0b0b;color:#fff;text-align:right;padding:12px">Amount</th></tr></thead>' +
+        '<tbody><tr><td style="padding:16px 12px;border-bottom:1px solid #d0d0cb">Good-faith partial payment for additional professional design services already completed beyond the complimentary design. Includes research, concept development, copy and messaging exploration, layout development, image sourcing/preparation, revisions, mockups, and review preparation.</td><td style="padding:16px 12px;border-bottom:1px solid #d0d0cb;text-align:right;white-space:nowrap"><strong>$675.00</strong></td></tr>' +
+        '<tr><td style="padding:14px 12px;text-align:right"><strong>Amount Due</strong></td><td style="padding:14px 12px;text-align:right;background:var(--yellow);font-size:24px"><strong>$675.00</strong></td></tr></tbody>' +
+      '</table>' +
+      '<p style="margin:0 0 18px;color:#55554f">This invoice reflects the partial payment request only and is not the full marketing-package balance. One design of Pro Sewer Repair\'s choice remains complimentary. One final revision round is included after payment; additional client-requested changes are billed at $45/hour in 30-minute increments.</p>' +
+      '<a href="https://venmo.com/u/brooke-howard-78" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#0b0b0b;padding:13px 18px;text-decoration:none;font-weight:700;text-transform:uppercase">Pay $675 via Venmo · @brooke-howard-78</a>';
+
+    pricing.parentNode.insertBefore(invoice, pricing);
+  }
+
+  addPricingInvoice();
   renderReviewState();
   if (window.lucide) window.lucide.createIcons();
 }());
