@@ -127,7 +127,7 @@
     var status = document.getElementById("copyStatus");
     function done(message) { if (status) status.textContent = message; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(summary).then(function () { done("Review summary copied."), function () { fallbackCopy(summary, done); });
+      navigator.clipboard.writeText(summary).then(function () { done("Review summary copied."); }, function () { fallbackCopy(summary, done); });
     } else fallbackCopy(summary, done);
   });
 
