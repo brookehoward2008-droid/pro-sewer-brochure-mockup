@@ -88,6 +88,15 @@
   color: var(--ink);
 }
 
+/* Bright #FDF300 is reserved for dark backgrounds and fills.
+   On the light paper sections, use a darker brand-adjacent accent for readable text. */
+.pricing-page .pricing-title > .eyebrow,
+.pricing-page .production-section:not(#payment) .eyebrow,
+.pricing-page .printers-section .eyebrow,
+.pricing-page .quote-checklist .eyebrow {
+  color: #6e6900;
+}
+
 @media (max-width: 680px) {
   .pricing-page #payment {
     padding: 42px 18px 60px;
